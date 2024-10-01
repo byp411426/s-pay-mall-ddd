@@ -3,9 +3,9 @@ version: '3.8'
 # docker-compose -f docker-compose-app.yml up -d
 # 你需要修改system为你自身系统的仓库名
 services:
-  s-pay-mall:
-    image: system/s-pay-mall:1.0
-    container_name: s-pay-mall
+  s-pay-mall-ddd:
+    image: system/s-pay-mall-ddd:1.0-SNAPSHOT
+    container_name: s-pay-mall-ddd
     restart: on-failure
     ports:
       - "8091:8091"
