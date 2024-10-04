@@ -1,6 +1,8 @@
 # 命令执行 docker-compose -f docker-compose-environment.yml up -d
+# 云服务器；https://618.gaga.plus 本项目2c2g可云服务器部署
 version: '3.9'
 services:
+  # mysql
   mysql:
     image: mysql:8.0.32
     container_name: mysql
@@ -9,10 +11,6 @@ services:
     environment:
       TZ: Asia/Shanghai
       MYSQL_ROOT_PASSWORD: 123456
-    networks:
-      - my-network
-    depends_on:
-      - mysql-job-dbdata
     ports:
       - "13306:3306"
     volumes:
@@ -23,15 +21,8 @@ services:
       timeout: 10s
       retries: 10
       start_period: 15s
-    volumes_from:
-      - mysql-job-dbdata
-
-  # 自动加载数据
-  mysql-job-dbdata:
-    image: alpine:3.18.2
-    container_name: mysql-job-dbdata
-    volumes:
-      - /var/lib/mysql
+    networks:
+      - my-network
 
   # phpmyadmin https://hub.docker.com/_/phpmyadmin
   phpmyadmin:
@@ -43,7 +34,7 @@ services:
     environment:
       - PMA_HOST=mysql
       - PMA_PORT=3306
-      - MYSQL_ROOT_PASSWORD=123456
+      - MYSQL_ROOT_PASSWORD=123qwe!@#QWE
     depends_on:
       mysql:
         condition: service_healthy
@@ -71,6 +62,7 @@ services:
       retries: 3
 
   # RedisAdmin https://github.com/joeferner/redis-commander
+  # 账密 admin/admin
   redis-admin:
     image: spryker/redis-commander:0.8.0
     container_name: redis-admin
