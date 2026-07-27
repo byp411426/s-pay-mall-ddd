@@ -17,7 +17,7 @@ spring:
   datasource:
     username: ${PAY_MALL_DB_USERNAME:root}
     password: ${PAY_MALL_DB_PASSWORD:}
-    url: ${PAY_MALL_DB_URL:jdbc:mysql://127.0.0.1:3306/s-pay-mall?useUnicode=true&characterEncoding=utf8&autoReconnect=true&zeroDateTimeBehavior=convertToNull&serverTimezone=Asia/Shanghai&useSSL=false}
+    url: ${PAY_MALL_DB_URL:jdbc:mysql://127.0.0.1:3306/s-pay-mall?useUnicode=true&characterEncoding=utf8&autoReconnect=true&zeroDateTimeBehavior=convertToNull&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true}
     driver-class-name: com.mysql.cj.jdbc.Driver
   rabbitmq:
     host: ${RABBITMQ_HOST:127.0.0.1}

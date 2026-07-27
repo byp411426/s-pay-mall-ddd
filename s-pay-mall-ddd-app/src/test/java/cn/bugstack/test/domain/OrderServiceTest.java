@@ -12,6 +12,8 @@ import org.springframework.test.context.junit4.SpringRunner;
 
 import javax.annotation.Resource;
 
+import static org.junit.Assume.assumeTrue;
+
 @Slf4j
 @RunWith(SpringRunner.class)
 @SpringBootTest
@@ -22,6 +24,9 @@ public class OrderServiceTest {
 
     @Test
     public void test_createOrder() throws Exception {
+        assumeTrue("需要配置支付宝沙箱环境变量后才能运行下单联调测试",
+                System.getenv("ALIPAY_MERCHANT_PRIVATE_KEY") != null
+                        && !System.getenv("ALIPAY_MERCHANT_PRIVATE_KEY").isBlank());
         ShopCartEntity shopCartEntity = new ShopCartEntity();
         shopCartEntity.setUserId("xiaofuge");
         shopCartEntity.setProductId("10001");
