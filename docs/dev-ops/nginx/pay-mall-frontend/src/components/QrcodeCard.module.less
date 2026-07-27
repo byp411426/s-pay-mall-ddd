@@ -1,0 +1,127 @@
+.card {
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(252, 248, 243, 0.96) 100%);
+  box-shadow: 0 24px 56px rgba(76, 53, 42, 0.14);
+}
+
+.cardHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.title {
+  margin: 0 !important;
+  color: #261914 !important;
+}
+
+.desc {
+  display: block;
+  margin-top: 6px;
+  color: #76655d;
+  line-height: 1.7;
+}
+
+.qrcodeWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 332px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #fffefc 0%, #f7f2eb 100%);
+  overflow: hidden;
+}
+
+.qrcodeImage {
+  width: min(100%, 280px);
+  height: auto;
+  display: block;
+  padding: 18px;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 18px 48px rgba(66, 51, 42, 0.12);
+}
+
+.stateBox {
+  min-height: 332px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 16px;
+  text-align: center;
+}
+
+.successIcon {
+  font-size: 56px;
+  color: #22a06b;
+}
+
+.successText {
+  color: #35584b;
+  font-weight: 600;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(37, 27, 23, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.overlayTitle {
+  color: #fff;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.overlayDesc {
+  color: rgba(255, 255, 255, 0.88);
+  text-align: center;
+}
+
+.refreshBtn {
+  min-width: 160px;
+  height: 44px;
+  border-radius: 999px;
+}
+
+.footer {
+  margin-top: 18px;
+}
+
+.statusText {
+  display: block;
+  color: #6d5f57;
+}
+
+.steps {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+
+  span {
+    padding: 12px 14px;
+    border-radius: 18px;
+    background: #f7f0e8;
+    color: #5a4a44;
+    font-weight: 600;
+  }
+}
+
+@media (max-width: 768px) {
+  .qrcodeWrap,
+  .stateBox {
+    min-height: 280px;
+  }
+}

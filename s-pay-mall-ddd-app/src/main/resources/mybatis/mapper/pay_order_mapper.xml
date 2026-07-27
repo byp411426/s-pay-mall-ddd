@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.bugstack.infrastructure.dao.IOrderDao">
+
+    <resultMap id="dataMap" type="cn.bugstack.infrastructure.dao.po.PayOrder">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="product_id" property="productId"/>
+        <result column="product_name" property="productName"/>
+        <result column="order_id" property="orderId"/>
+        <result column="team_id" property="teamId"/>
+        <result column="activity_id" property="activityId"/>
+        <result column="goods_id" property="goodsId"/>
+        <result column="source" property="source"/>
+        <result column="channel" property="channel"/>
+        <result column="group_buy_order_id" property="groupBuyOrderId"/>
+        <result column="coupon_id" property="couponId"/>
+        <result column="coupon_name" property="couponName"/>
+        <result column="coupon_type" property="couponType"/>
+        <result column="coupon_discount_amount" property="couponDiscountAmount"/>
+        <result column="alipay_trade_no" property="alipayTradeNo"/>
+        <result column="refund_request_no" property="refundRequestNo"/>
+        <result column="refund_channel_no" property="refundChannelNo"/>
+        <result column="refund_amount" property="refundAmount"/>
+        <result column="refund_reason" property="refundReason"/>
+        <result column="refund_fail_reason" property="refundFailReason"/>
+        <result column="refund_time" property="refundTime"/>
+        <result column="order_time" property="orderTime"/>
+        <result column="total_amount" property="totalAmount"/>
+        <result column="status" property="status"/>
+        <result column="pay_url" property="payUrl"/>
+        <result column="pay_time" property="payTime"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="cn.bugstack.infrastructure.dao.po.PayOrder">
+        insert into pay_order(user_id, product_id, product_name, order_id, team_id, activity_id, goods_id,
+        source, channel, group_buy_order_id, coupon_id, coupon_name, coupon_type, coupon_discount_amount, order_time, total_amount, status, create_time, update_time)
+        values(#{userId}, #{productId}, #{productName}, #{orderId}, #{teamId}, #{activityId}, #{goodsId},
+        #{source}, #{channel}, #{groupBuyOrderId}, #{couponId}, #{couponName}, #{couponType}, #{couponDiscountAmount}, #{orderTime},
+        #{totalAmount}, #{status}, now(), now())
+    </insert>
+
+    <select id="queryUnPayOrder" parameterType="cn.bugstack.infrastructure.dao.po.PayOrder" resultMap="dataMap">
+        select product_id, product_name, order_id, team_id, activity_id, goods_id, source, channel,
+        group_buy_order_id, coupon_id, coupon_name, coupon_type, coupon_discount_amount, order_time, total_amount, status, pay_url
+        from pay_order
+        where user_id = #{userId} and product_id = #{productId}
+        and status in ('CREATE', 'PAY_WAIT')
+        <if test="activityId != null">
+            and activity_id = #{activityId}
+        </if>
+        <if test="teamId != null and teamId != ''">
+            and team_id = #{teamId}
+        </if>
+        <if test="goodsId != null and goodsId != ''">
+            and goods_id = #{goodsId}
+        </if>
+        order by id desc
+        limit 1
+    </select>
+
+    <select id="queryOrderByOrderId" parameterType="java.lang.String" resultMap="dataMap">
+        select id, user_id, product_id, product_name, order_id, team_id, activity_id, goods_id,
+               source, channel, group_buy_order_id, coupon_id, coupon_name, coupon_type, coupon_discount_amount, alipay_trade_no,
+               refund_request_no, refund_channel_no, refund_amount, refund_reason, refund_fail_reason, refund_time, order_time, total_amount,
+               status, pay_url, pay_time, create_time, update_time
+        from pay_order
+        where order_id = #{orderId}
+        limit 1
+    </select>
+
+    <update id="updateOrderPayInfo" parameterType="cn.bugstack.infrastructure.dao.po.PayOrder">
+        update pay_order set pay_url = #{payUrl}, status = #{status}, update_time = now()
+        where order_id = #{orderId}
+    </update>
+
+    <update id="changeOrderPaySuccess" parameterType="cn.bugstack.infrastructure.dao.po.PayOrder">
+        update pay_order set status = #{status}, alipay_trade_no = #{alipayTradeNo}, pay_time = #{payTime}, update_time = now()
+        where order_id = #{orderId}
+    </update>
+
+    <update id="changeOrderClose" parameterType="java.lang.String">
+        update pay_order set status = 'CLOSE', pay_time = now(), update_time = now()
+        where order_id = #{orderId} and status in ('CREATE', 'PAY_WAIT')
+    </update>
+
+    <update id="changeOrderRefundProgress" parameterType="cn.bugstack.infrastructure.dao.po.PayOrder">
+        update pay_order
+        set status = 'REFUND_PROGRESS',
+            refund_request_no = #{refundRequestNo},
+            refund_amount = #{refundAmount},
+            refund_reason = #{refundReason},
+            refund_time = #{refundTime},
+            update_time = now()
+        where order_id = #{orderId}
+          and status in ('PAY_SUCCESS', 'DEAL_DONE', 'REFUND_FAIL', 'REFUND_PROGRESS')
+    </update>
+
+    <update id="changeOrderRefundSuccess" parameterType="cn.bugstack.infrastructure.dao.po.PayOrder">
+        update pay_order
+        set status = 'REFUND_SUCCESS',
+            refund_request_no = #{refundRequestNo},
+            refund_channel_no = #{refundChannelNo},
+            refund_time = #{refundTime},
+            update_time = now()
+        where order_id = #{orderId}
+          and status in ('REFUND_PROGRESS', 'REFUND_FAIL')
+    </update>
+
+    <update id="changeOrderRefundFail" parameterType="cn.bugstack.infrastructure.dao.po.PayOrder">
+        update pay_order
+        set status = 'REFUND_FAIL',
+            refund_request_no = #{refundRequestNo},
+            refund_fail_reason = #{refundFailReason},
+            refund_time = #{refundTime},
+            update_time = now()
+        where order_id = #{orderId}
+          and status in ('REFUND_PROGRESS', 'REFUND_FAIL')
+    </update>
+
+    <select id="queryTimeoutCloseOrderList" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT order_id as orderId FROM pay_order
+        WHERE status = 'PAY_WAIT' AND NOW() >= order_time + INTERVAL 30 MINUTE
+        ORDER BY id ASC
+        LIMIT 50
+    </select>
+
+    <select id="queryNoPayNotifyOrder" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT order_id as orderId FROM pay_order
+        WHERE status = 'PAY_WAIT' AND NOW() >= order_time + INTERVAL 1 MINUTE
+        ORDER BY id DESC
+        LIMIT 50
+    </select>
+
+</mapper>

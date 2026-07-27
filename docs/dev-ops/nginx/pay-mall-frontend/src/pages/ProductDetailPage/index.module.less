@@ -1,0 +1,340 @@
+.page {
+  min-height: 100vh;
+  padding: 20px;
+  background: linear-gradient(180deg, #f8f2ec 0%, #fff 100%);
+}
+
+.topBar {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.productCard,
+.teamCard {
+  border-radius: 20px;
+  border: 1px solid #f1e6dd;
+  margin-bottom: 12px;
+}
+
+.productLayout {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 24px;
+}
+
+.imageSection {
+  position: relative;
+}
+
+.badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 6px 14px;
+  background: linear-gradient(135deg, #ff6b4a 0%, #ff4757 100%);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 4px 12px 12px 4px;
+  z-index: 2;
+  box-shadow: 0 2px 8px rgba(255, 71, 87, 0.3);
+}
+
+.productImage {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.infoSection {
+  display: flex;
+  flex-direction: column;
+}
+
+.goodsTitle {
+  margin: 8px 0 4px !important;
+  color: #2c1c15 !important;
+}
+
+.subtitle {
+  color: #7b6559;
+}
+
+.priceRow {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 14px 0 16px;
+  padding: 16px;
+  background: linear-gradient(135deg, #fff9f4 0%, #fef5ed 100%);
+  border-radius: 12px;
+  border: 1px solid #ffe9d9;
+}
+
+.priceGroup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.priceLabel {
+  color: #ff4757;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 3px 8px;
+  background: #fff1f0;
+  border-radius: 4px;
+}
+
+.payPrice {
+  color: #ff4757;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.priceCompare {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.originPrice {
+  text-decoration: line-through;
+  color: #9f8a7f;
+  font-size: 14px;
+}
+
+.discount {
+  color: #ff8066;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 3px 8px;
+  background: #ffe8e0;
+  border-radius: 4px;
+}
+
+.detailRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px;
+  background: #faf6f2;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.statValue {
+  color: #cf5031;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.statLabel {
+  color: #8b7669;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.sellingPoints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.sellingPoint {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #f8ece3;
+  color: #8a5d4a;
+  font-size: 13px;
+}
+
+.payModes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.payModalContent {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.payInfoSection {
+  padding: 12px;
+  background: #faf6f2;
+  border-radius: 8px;
+}
+
+.payInfoRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.payInfoLabel {
+  color: #7b6559;
+  font-size: 14px;
+}
+
+.payInfoValue {
+  color: #ff4757;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.payModeNote {
+  color: #8b7669;
+  font-size: 13px;
+  padding-top: 8px;
+  border-top: 1px dashed #e8dfd5;
+}
+
+.couponSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sectionLabel {
+  font-weight: 600;
+  color: #2f1f18;
+  font-size: 14px;
+}
+
+.couponGroup {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.couponGroupTitle {
+  font-size: 13px;
+  color: #8b7669;
+  margin: 8px 0 4px 0;
+  font-weight: 600;
+}
+
+.couponRadio {
+  display: flex !important;
+  padding: 10px;
+  border: 1px solid #f1e6dd;
+  border-radius: 8px;
+  margin-bottom: 8px !important;
+
+  &:global(.ant-radio-wrapper-checked) {
+    border-color: #ff4757;
+    background: #fff9f8;
+  }
+}
+
+.couponDisabled {
+  opacity: 0.5;
+  background: #f9f6f3 !important;
+  cursor: not-allowed !important;
+}
+
+.couponOption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-left: 24px;
+}
+
+.couponName {
+  font-weight: 600;
+  color: #2f1f18;
+  margin-right: 8px;
+}
+
+.couponDesc {
+  color: #8b7669;
+  font-size: 12px;
+}
+
+.couponCountTag {
+  min-width: 48px;
+  text-align: right;
+  color: #ff4757;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.finalPriceSection {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: linear-gradient(135deg, #fff9f4 0%, #fef5ed 100%);
+  border-radius: 8px;
+  border: 1px solid #ffe9d9;
+}
+
+.finalPriceLabel {
+  color: #7b6559;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.finalPriceValue {
+  color: #ff4757;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.sectionTitle {
+  margin-bottom: 8px !important;
+}
+
+.teamItem {
+  padding: 10px 0 !important;
+}
+
+.teamLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.teamUser {
+  color: #2f1f18;
+  font-weight: 600;
+}
+
+.teamMeta {
+  color: #81695d;
+  font-size: 13px;
+}
+
+@media (max-width: 768px) {
+  .page {
+    padding: 12px;
+  }
+
+  .productLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .payPrice {
+    font-size: 28px;
+  }
+
+  .detailRow {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,177 @@
+.page {
+  min-height: 100vh;
+  padding: 20px;
+  background: linear-gradient(180deg, #f9f2e3 0%, #fff 100%);
+}
+
+.topBar {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.infoCard,
+.wheelCard,
+.couponCard {
+  border-radius: 20px;
+  border: 1px solid #f1e2d4;
+  margin-bottom: 12px;
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.label {
+  color: #8f7462;
+}
+
+.value {
+  color: #2f1f18;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.actionRow {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wheelWrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 20px auto;
+  padding: 20px 0;
+}
+
+.btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FF5252 0%, #F44336 100%);
+  color: white;
+  border: none;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(255, 82, 82, 0.3);
+  z-index: 10;
+  transition: all 0.2s ease;
+}
+
+.btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #F44336 0%, #E53935 100%);
+  transform: translate(-50%, -50%) scale(1.05);
+  box-shadow: 0 6px 16px rgba(255, 82, 82, 0.4);
+}
+
+.btn:active:not(:disabled) {
+  transform: translate(-50%, -50%) scale(0.98);
+}
+
+.btnDisabled {
+  background: linear-gradient(135deg, #ccc 0%, #aaa 100%);
+  cursor: not-allowed;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.couponItem {
+  padding: 10px 0 !important;
+}
+
+.couponName {
+  color: #2f1f18;
+  font-weight: 700;
+}
+
+.couponDesc {
+  color: #8f7566;
+}
+
+.couponCount {
+  color: #c94e31;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.resultBox {
+  text-align: center;
+  padding: 12px 0;
+}
+
+.resultIcon {
+  font-size: 64px;
+  margin-bottom: 16px;
+  animation: bounce 0.6s ease;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+.resultTitle {
+  margin-bottom: 12px !important;
+  color: #2f1f18;
+}
+
+.resultName {
+  font-size: 28px;
+  color: #c94e31;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.resultDesc {
+  color: #7f685b;
+  font-size: 14px;
+}
+
+.bonusRewards {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px dashed #f0e5d8;
+}
+
+.bonusTitle {
+  display: block;
+  color: #8f7462;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.bonusItem {
+  padding: 6px 12px;
+  background: #fff9f0;
+  border-radius: 6px;
+  color: #c94e31;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+@media (max-width: 768px) {
+  .page {
+    padding: 12px;
+  }
+
+  .infoGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .actionRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}

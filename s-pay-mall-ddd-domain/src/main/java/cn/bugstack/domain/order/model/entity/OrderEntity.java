@@ -1,0 +1,34 @@
+package cn.bugstack.domain.order.model.entity;
+
+import cn.bugstack.domain.order.model.valobj.OrderStatusVO;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.math.BigDecimal;
+import java.util.Date;
+
+@Data
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
+public class OrderEntity {
+
+    private String productId;
+    private String productName;
+    private String orderId;
+    private Date orderTime;
+    private BigDecimal totalAmount;
+    private OrderStatusVO orderStatusVO;
+    private String payUrl;
+    private String couponId;
+    private String alipayTradeNo;
+    private String refundRequestNo;
+    private String refundChannelNo;
+    private BigDecimal refundAmount;
+    private String refundReason;
+    private String refundFailReason;
+    private Date refundTime;
+
+}

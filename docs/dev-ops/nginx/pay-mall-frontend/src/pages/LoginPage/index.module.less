@@ -1,0 +1,240 @@
+.page {
+  position: relative;
+  min-height: 100vh;
+  padding: 28px;
+  overflow: hidden;
+}
+
+.backgroundGlow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 10% 18%, rgba(216, 118, 80, 0.2), transparent 24%),
+    radial-gradient(circle at 88% 16%, rgba(196, 75, 110, 0.18), transparent 28%),
+    radial-gradient(circle at 82% 78%, rgba(54, 126, 169, 0.14), transparent 24%);
+  pointer-events: none;
+}
+
+.shell {
+  position: relative;
+  z-index: 1;
+  width: min(1260px, 100%);
+  margin: 0 auto;
+  align-items: stretch;
+}
+
+.heroCard,
+.authCard {
+  height: 100%;
+  border-radius: 34px;
+  background: rgba(255, 251, 247, 0.86);
+  box-shadow: 0 30px 72px rgba(74, 52, 42, 0.14);
+  backdrop-filter: blur(22px);
+}
+
+.heroCard {
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 720px;
+}
+
+.brandRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.brandIcon {
+  width: 72px;
+  height: 72px;
+  border-radius: 26px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #d56d47 0%, #c94763 100%);
+  color: #fff;
+  font-size: 34px;
+  font-weight: 800;
+  box-shadow: 0 20px 40px rgba(201, 71, 99, 0.25);
+}
+
+.brandEyebrow {
+  display: block;
+  color: #a65f4c;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.brandTitle {
+  margin: 4px 0 0 !important;
+  color: #241612 !important;
+  font-size: 40px !important;
+}
+
+.heroTitle {
+  max-width: 640px;
+  margin: 42px 0 16px !important;
+  color: #231713 !important;
+  font-size: clamp(38px, 4vw, 62px) !important;
+  line-height: 1.08 !important;
+}
+
+.heroDesc {
+  display: block;
+  max-width: 620px;
+  color: #685953;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.heroTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+
+  span {
+    padding: 12px 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.84);
+    color: #5d4d47;
+    font-weight: 700;
+  }
+}
+
+.highlightBoard {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 34px;
+}
+
+.highlightCard {
+  padding: 18px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(246, 240, 232, 0.94) 100%);
+  min-height: 148px;
+}
+
+.highlightLabel {
+  display: block;
+  color: #9b6a5b;
+  font-size: 13px;
+}
+
+.highlightValue {
+  display: block;
+  margin-top: 14px;
+  color: #241612;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.authCard {
+  padding: 30px;
+}
+
+.authHead {
+  margin-bottom: 16px;
+}
+
+.authTitle {
+  margin: 0 !important;
+  color: #241612 !important;
+}
+
+.authDesc {
+  display: block;
+  margin-top: 8px;
+  color: #72625a;
+  line-height: 1.7;
+}
+
+.tabs :global(.ant-tabs-nav) {
+  margin-bottom: 20px;
+}
+
+.tabs :global(.ant-tabs-tab) {
+  font-weight: 700;
+}
+
+.tabs :global(.ant-input-affix-wrapper),
+.tabs :global(.ant-input),
+.tabs :global(.ant-input-password) {
+  border-radius: 16px;
+}
+
+.hiddenAutofill {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  height: 0;
+}
+
+.clearRememberBtn {
+  padding: 0;
+  height: auto;
+  margin-top: 4px;
+}
+
+.checkRow {
+  margin-bottom: 18px;
+}
+
+.divider {
+  margin: 22px 0 16px;
+}
+
+.bottomTips {
+  display: block;
+  color: #86736a;
+  line-height: 1.7;
+}
+
+@media (max-width: 1200px) {
+  .heroCard {
+    min-height: 0;
+  }
+
+  .highlightBoard {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 992px) {
+  .page {
+    padding: 18px;
+  }
+
+  .heroCard,
+  .authCard {
+    border-radius: 28px;
+  }
+
+  .heroCard {
+    padding: 24px;
+  }
+
+  .brandIcon {
+    width: 60px;
+    height: 60px;
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  .authCard {
+    padding: 22px;
+  }
+
+  .heroTags {
+    gap: 10px;
+  }
+
+  .heroTags span {
+    width: 100%;
+    text-align: center;
+  }
+}

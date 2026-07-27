@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.bugstack.infrastructure.dao.IRefundMessageDao">
+
+    <resultMap id="dataMap" type="cn.bugstack.infrastructure.dao.po.RefundMessage">
+        <id column="id" property="id"/>
+        <result column="message_id" property="messageId"/>
+        <result column="command_id" property="commandId"/>
+        <result column="order_id" property="orderId"/>
+        <result column="message_type" property="messageType"/>
+        <result column="message_body" property="messageBody"/>
+        <result column="message_status" property="messageStatus"/>
+        <result column="retry_count" property="retryCount"/>
+        <result column="next_retry_time" property="nextRetryTime"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="cn.bugstack.infrastructure.dao.po.RefundMessage">
+        insert into pay_refund_message(
+        message_id, command_id, order_id, message_type, message_body, message_status, retry_count, next_retry_time, create_time, update_time
+        ) values (
+        #{messageId}, #{commandId}, #{orderId}, #{messageType}, #{messageBody}, #{messageStatus}, #{retryCount}, #{nextRetryTime}, now(), now()
+        )
+    </insert>
+
+    <select id="queryPendingMessageList" parameterType="java.lang.Integer" resultMap="dataMap">
+        select id, message_id, command_id, order_id, message_type, message_body, message_status, retry_count, next_retry_time, create_time, update_time
+        from pay_refund_message
+        where message_status = 0
+          and next_retry_time <![CDATA[ <= ]]> now()
+          and retry_count <![CDATA[ < ]]> 10
+        order by id asc
+        limit #{limit}
+    </select>
+
+    <update id="changeMessageStatusSuccess" parameterType="java.lang.String">
+        update pay_refund_message
+        set message_status = 1, update_time = now()
+        where message_id = #{messageId}
+          and message_status = 0
+    </update>
+
+    <update id="changeMessageStatusFail" parameterType="cn.bugstack.infrastructure.dao.po.RefundMessage">
+        update pay_refund_message
+        set retry_count = #{retryCount},
+            next_retry_time = #{nextRetryTime},
+            message_status = case when #{retryCount} <![CDATA[ >= ]]> 10 then 2 else 0 end,
+            update_time = now()
+        where message_id = #{messageId}
+          and message_status in (0, 2)
+    </update>
+
+</mapper>

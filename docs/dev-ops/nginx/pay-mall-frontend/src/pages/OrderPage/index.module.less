@@ -1,0 +1,193 @@
+.page {
+  min-height: 100vh;
+  padding: 28px;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.topBtn {
+  border-radius: 999px;
+}
+
+.title {
+  margin: 0 !important;
+  color: #351413 !important;
+}
+
+.summary {
+  margin-top: 22px;
+  border: none;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.9);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.summaryLabel {
+  display: block;
+  color: #8b6760;
+}
+
+.summaryValue {
+  margin: 6px 0 0 !important;
+  color: #32110f !important;
+}
+
+.filterBar {
+  margin: 22px 0;
+}
+
+.skeletons,
+.orderList {
+  display: grid;
+  gap: 18px;
+}
+
+.orderCard {
+  border: none;
+  border-radius: 28px;
+  box-shadow: 0 18px 48px rgba(113, 63, 57, 0.1);
+}
+
+.orderHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.orderCode {
+  color: #a07872;
+}
+
+.orderName {
+  margin: 8px 0 0 !important;
+  color: #32110f !important;
+}
+
+.statusTag {
+  align-self: flex-start;
+  border-radius: 999px;
+  padding: 6px 10px;
+}
+
+.orderBody {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.metric {
+  padding: 14px 16px;
+  border-radius: 20px;
+  background: #fff7f3;
+}
+
+.metricLabel {
+  display: block;
+  color: #976d66;
+  font-size: 13px;
+}
+
+.metricValue {
+  display: block;
+  margin-top: 8px;
+  color: #32110f;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.orderFooter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-top: 18px;
+}
+
+.orderActions {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed #f1d8cc;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.actionHint {
+  flex: 1;
+  min-width: 0;
+}
+
+.actionButtons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.metaText {
+  color: #7f5a54;
+}
+
+.refundRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.refundLabel {
+  color: #7f5a54;
+}
+
+.refundTag {
+  border-radius: 999px;
+  margin: 0;
+}
+
+.refundHint {
+  color: #8c624e;
+  font-size: 13px;
+}
+
+.countdownText {
+  color: #9a5f49;
+  font-size: 13px;
+}
+
+.timeoutText {
+  color: #c43e2f;
+  font-size: 13px;
+}
+
+@media (max-width: 768px) {
+  .page {
+    padding: 18px;
+  }
+
+  .topBar {
+    flex-wrap: wrap;
+  }
+
+  .orderActions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .actionButtons {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .summary,
+  .orderBody {
+    grid-template-columns: 1fr;
+  }
+}
